@@ -1,0 +1,20 @@
+# Environment
+.env
+
+# Unbound state / runtime files
+unbound/*.log
+unbound/*.pid
+unbound/root.hints
+
+# Certificates or keys (if you add DoT/DoH later)
+*.crt
+*.key
+*.pem
+
+# Editor
+.vscode/
+.idea/
+
+# OS junk
+.DS_Store
+Thumbs.db

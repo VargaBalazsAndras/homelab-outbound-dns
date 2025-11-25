@@ -1,0 +1,36 @@
+version: "3.9"
+
+services:
+  resolver:
+    container_name: resolver
+    image: mvance/unbound:latest
+    restart: unless-stopped
+    hostname: resolver
+
+    networks:
+      mgmt70_macvlan:
+        ipv4_address: 192.168.70.54
+        mac_address: "02:42:ac:11:00:54"
+
+    volumes:
+      - ./unbound:/etc/unbound
+
+    cap_add:
+      - NET_BIND_SERVICE
+
+    # With macvlan, clients talk directly to 192.168.70.54:53,
+    # so you do NOT need ports: mapping for LAN access.
+    # Uncomment below only if you want host-local testing via 127.0.0.1.
+    #ports:
+    #  - "5354:53/udp"
+    #  - "5354:53/tcp"
+
+networks:
+  mgmt70_macvlan:
+    driver: macvlan
+    driver_opts:
+      parent: enp6s18
+    ipam:
+      config:
+        - subnet: 192.168.70.0/24
+          gateway: 192.168.70.1
